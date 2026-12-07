@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; worker-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gridfinity-min</title>
+    <script type="module" crossorigin src="./assets/index-CrjDuj7B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CeIyZbiH.css">
+  </head>
+  <body>
+    <header>
+      <h1>gridfinity-min</h1>
+      <p>Low-filament Gridfinity parts. Everything runs in your browser.</p>
+      <nav class="views" aria-label="Views">
+        <a href="#drawer">Drawer</a>
+        <a href="#tools">Tool holder</a>
+        <a href="#result">Result</a>
+      </nav>
+    </header>
+    <main>
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend>Source</legend>
+          <label><input type="radio" name="source" value="drawer" /> Drawer baseplate</label>
+          <label><input type="radio" name="source" value="job" /> Drawer with my tools</label>
+          <label><input type="radio" name="source" value="scene" /> Demo scene</label>
+        </fieldset>
+        <fieldset id="drawer-fields">
+          <legend>Drawer</legend>
+          <label>Width, mm <input type="number" name="width" min="42" max="2000" step="0.5" required /></label>
+          <label>Depth, mm <input type="number" name="depth" min="42" max="2000" step="0.5" required /></label>
+          <label>Baseplate
+            <select name="variant">
+              <option value="minimal">Minimal</option>
+              <option value="standard">Standard</option>
+            </select>
+          </label>
+          <div id="minimal-fields">
+            <label><input type="checkbox" name="hollow" /> Hollow ridges</label>
+            <label><input type="checkbox" name="cornersOnly" /> Full profile at corners only</label>
+            <label><input type="checkbox" name="postFloor" /> Floor under corner posts</label>
+            <label><input type="checkbox" name="spacers" /> Spacers to the drawer wall</label>
+            <label><input type="checkbox" name="joints" /> Keys that join the tiles</label>
+          </div>
+        </fieldset>
+        <fieldset id="scene-fields">
+          <legend>Scene</legend>
+          <label>Scene <select name="scene"></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>Printer and material</legend>
+          <label>Printer <select name="printer"></select></label>
+          <div id="custom-fields">
+            <label>Bed X, mm <input type="number" name="bedX" min="10" step="1" /></label>
+            <label>Bed Y, mm <input type="number" name="bedY" min="10" step="1" /></label>
+            <label>Max height, mm <input type="number" name="maxZ" min="10" step="1" /></label>
+            <label>Nozzle, mm <input type="number" name="nozzle" min="0.1" step="0.1" /></label>
+          </div>
+          <label>Material <select name="material"></select></label>
+        </fieldset>
+        <button type="submit" id="build">Build</button>
+        <fieldset>
+          <legend>Settings file</legend>
+          <button type="button" id="save-file">Export settings</button>
+          <label class="file-button">Import settings <input type="file" id="load-file" accept="application/json,.json" hidden /></label>
+          <button type="button" id="example-job">Load the example job (40 × 59 cm drawer)</button>
+        </fieldset>
+      </form>
+      <section id="result">
+        <p id="status" role="status">Loading the geometry engine…</p>
+        <p id="error" role="alert" hidden></p>
+        <div id="preview"></div>
+        <p id="summary"></p>
+        <ul id="notes"></ul>
+        <h2>Filament</h2>
+        <table id="table">
+          <thead>
+            <tr><th>Part</th><th>Count</th><th>Plate</th><th>Size x × y × z, mm</th><th>Grams each</th><th>Standard, g</th><th>Metres</th><th>Saving</th><th>Fits bed</th><th>Files</th></tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+        <h2>Download</h2>
+        <div id="plates"></div>
+        <h2>Print advice</h2>
+        <div id="advice"></div>
+      </section>
+    </main>
+    <nav id="tool-tabs" class="tabs" aria-label="Tool holder steps" hidden>
+      <a href="#tools/photo">1. Photo</a>
+      <a href="#tools/outlines">2. Tool outlines</a>
+      <a href="#tools/layout">3. Layout</a>
+    </nav>
+    <section id="photo-step"></section>
+    <section id="tools-step"></section>
+    <section id="layout-step"></section>
+  </body>
+</html>
